@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials_head') %>
+<body>
+  <%- include('partials_header') %>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Premium coffee house</p>
+        <h1>Fresh roasted coffee, warm bakery, and a cozy modern place.</h1>
+        <p class="hero-copy">Cavada Coffee is a professional Express web server project with MVC structure, routes, middleware, API endpoints, authentication, JWT, roles, and MongoDB model files.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/products">View Menu</a>
+          <a class="btn secondary" href="/contact">Reserve Table</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="coffee-cup">☕</span>
+        <h2>Today’s Roast</h2>
+        <p>Dark arabica blend with caramel aroma and smooth chocolate finish.</p>
+      </div>
+    </section>
+
+    <section class="section-title">
+      <p class="eyebrow">Customer favorites</p>
+      <h2>Featured Drinks</h2>
+    </section>
+
+    <section class="product-grid">
+      <% featured.forEach(product => { %>
+        <article class="product-card">
+          <div class="product-emoji"><%= product.emoji %></div>
+          <span class="badge"><%= product.badge %></span>
+          <h3><%= product.name %></h3>
+          <p><%= product.description %></p>
+          <strong>$<%= product.price.toFixed(2) %></strong>
+        </article>
+      <% }) %>
+    </section>
+
+    <section class="promo">
+      <div>
+        <p class="eyebrow">Built with Express</p>
+        <h2>Server-side rendered pages + REST API</h2>
+      </div>
+      <a class="btn primary" href="/api/products">Open JSON API</a>
+    </section>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

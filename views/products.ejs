@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials_head') %>
+<body>
+  <%- include('partials_header') %>
+  <main>
+    <section class="page-hero small">
+      <p class="eyebrow">Menu</p>
+      <h1>Our Coffee Menu</h1>
+      <p>Hot coffee, iced drinks, desserts, and bakery items served fresh every day.</p>
+    </section>
+    <section class="product-grid">
+      <% products.forEach(product => { %>
+        <article class="product-card">
+          <div class="product-emoji"><%= product.emoji %></div>
+          <span class="badge"><%= product.category %></span>
+          <h3><%= product.name %></h3>
+          <p><%= product.description %></p>
+          <strong>$<%= product.price.toFixed(2) %></strong>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+</body>
+</html>
